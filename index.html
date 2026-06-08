@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Flashcards Teóricos - Índices</title>
+<style>
+:root {
+  --azul:#082f63;
+  --azul2:#0e4a92;
+  --rosa:#ffe3ef;
+  --verde:#dff7e8;
+  --branco:#ffffff;
+  --cinza:#eef4ff;
+  --texto:#000000;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:linear-gradient(180deg,#edf5ff,#ffffff);
+  color:var(--texto);
+}
+.app {
+  max-width:520px;
+  margin:0 auto;
+  min-height:100vh;
+  padding:14px;
+}
+.topo {
+  background:var(--azul);
+  color:white;
+  padding:16px 12px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+}
+.topo h1 {
+  margin:0;
+  font-size:20px;
+  line-height:1.25;
+}
+.topo p {
+  margin:7px 0 0;
+  font-size:14px;
+  font-weight:900;
+}
+.tela {
+  margin-top:14px;
+  background:white;
+  border:3px solid var(--azul);
+  border-radius:20px;
+  padding:16px;
+  box-shadow:0 8px 22px rgba(0,0,0,.12);
+}
+.hidden { display:none; }
+.titulo {
+  text-align:center;
+  color:var(--azul);
+  font-size:26px;
+  font-weight:900;
+  line-height:1.15;
+  margin:8px 0 14px;
+}
+.sub {
+  text-align:center;
+  font-size:17px;
+  font-weight:800;
+  line-height:1.35;
+}
+input {
+  width:100%;
+  padding:15px;
+  font-size:18px;
+  border:2px solid var(--azul);
+  border-radius:14px;
+  margin:12px 0 8px;
+}
+.btn {
+  width:100%;
+  border:0;
+  border-radius:15px;
+  padding:15px;
+  margin:8px 0;
+  font-size:17px;
+  font-weight:900;
+  background:var(--azul);
+  color:white;
+  cursor:pointer;
+}
+.btn.verde { background:#198043; }
+.btn.claro { background:#e8eef9; color:var(--azul); border:2px solid var(--azul); }
+.progresso {
+  font-size:17px;
+  font-weight:900;
+  color:var(--azul);
+  text-align:center;
+  margin:6px 0 8px;
+}
+.barra {
+  height:12px;
+  background:#dbe6f5;
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+.preenchimento {
+  height:100%;
+  width:0%;
+  background:var(--azul2);
+}
+.area-card {
+  perspective:1000px;
+  min-height:470px;
+}
+.card {
+  width:100%;
+  min-height:470px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .55s;
+  cursor:pointer;
+}
+.card.virado { transform:rotateY(180deg); }
+.face {
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  border-radius:22px;
+  border:3px solid var(--azul);
+  padding:20px;
+  overflow:auto;
+  box-shadow:0 8px 22px rgba(0,0,0,.14);
+}
+.frente { background:var(--rosa); }
+.verso {
+  background:var(--verde);
+  transform:rotateY(180deg);
+}
+.selo {
+  display:inline-block;
+  background:var(--azul);
+  color:white;
+  padding:8px 13px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:900;
+  margin-bottom:14px;
+}
+.texto {
+  white-space:pre-wrap;
+  font-size:24px;
+  line-height:1.35;
+  font-weight:900;
+  color:#000;
+}
+.verso .texto {
+  font-size:22px;
+  line-height:1.42;
+}
+.dica {
+  text-align:center;
+  color:#333;
+  font-weight:900;
+  font-size:14px;
+  margin-top:8px;
+}
+.nav {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+.rodape {
+  text-align:center;
+  margin:12px 0 4px;
+  color:var(--azul);
+  font-weight:900;
+  font-size:13px;
+}
+@media(max-width:380px){
+  .texto { font-size:22px; }
+  .verso .texto { font-size:20px; }
+  .card,.area-card { min-height:500px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topo">
+    <h1>Curso de Contabilidade Professor Moreira</h1>
+    <p>Flashcards Teóricos • WhatsApp: (61) 98532-3574</p>
+  </div>
+
+  <section id="inicio" class="tela">
+    <div class="titulo">100 Flashcards<br>Índices de Liquidez</div>
+    <div class="sub">Somente teoria, fórmulas e dicas de prova.</div>
+    <input id="nomeAluno" placeholder="Digite seu nome">
+    <button class="btn verde" onclick="enviarInicio()">Enviar início ao professor</button>
+    <button class="btn" onclick="comecar()">Começar</button>
+    <div class="dica">Toque no cartão para virar.</div>
+  </section>
+
+  <section id="estudo" class="tela hidden">
+    <div class="progresso" id="progresso"></div>
+    <div class="barra"><div class="preenchimento" id="preenchimento"></div></div>
+
+    <div class="area-card">
+      <div class="card" id="card" onclick="virar()">
+        <div class="face frente">
+          <span class="selo" id="seloFrente"></span>
+          <div class="texto" id="frente"></div>
+        </div>
+        <div class="face verso">
+          <span class="selo" id="seloVerso"></span>
+          <div class="texto" id="verso"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dica">Toque no cartão para ver a resposta.</div>
+
+    <div class="nav">
+      <button class="btn claro" onclick="voltar()">← Voltar</button>
+      <button class="btn" onclick="avancar()">Avançar →</button>
+    </div>
+    <button class="btn claro" onclick="reiniciar()">Reiniciar</button>
+    <button class="btn verde" onclick="enviarConclusao()">Enviar conclusão ao professor</button>
+  </section>
+
+  <div class="rodape">Material de uso individual • Professor Moreira</div>
+</div>
+
+<script>
+const cards = [{"n": 1, "front": "O que são indicadores de liquidez?", "back": "São índices usados para avaliar a capacidade de pagamento da empresa, comparando recursos disponíveis ou realizáveis com obrigações exigíveis."}, {"n": 2, "front": "Qual é a ideia central dos índices de liquidez?", "back": "Verificar se a empresa possui recursos suficientes para honrar suas dívidas dentro de determinado prazo."}, {"n": 3, "front": "Quais são os principais índices de liquidez?", "back": "Liquidez corrente, liquidez seca, liquidez imediata e liquidez geral."}, {"n": 4, "front": "O que mede a liquidez corrente?", "back": "Mede a capacidade de pagamento das obrigações de curto prazo."}, {"n": 5, "front": "Fórmula da liquidez corrente", "back": "Liquidez Corrente = Ativo Circulante ÷ Passivo Circulante."}, {"n": 6, "front": "Como interpretar liquidez corrente maior que 1?", "back": "Indica que o Ativo Circulante é maior que o Passivo Circulante."}, {"n": 7, "front": "Como interpretar liquidez corrente igual a 1?", "back": "Indica que o Ativo Circulante é igual ao Passivo Circulante."}, {"n": 8, "front": "Como interpretar liquidez corrente menor que 1?", "back": "Indica que o Ativo Circulante é menor que o Passivo Circulante."}, {"n": 9, "front": "Liquidez corrente acima de 1 garante pagamento das dívidas?", "back": "Não necessariamente. Pode haver descasamento entre vencimentos de direitos e obrigações."}, {"n": 10, "front": "Liquidez corrente é indicador estático ou dinâmico?", "back": "É um indicador estático, pois é calculado com base em saldos do balanço patrimonial em uma data."}, {"n": 11, "front": "O que significa liquidez corrente de 1,21?", "back": "Para cada R$ 1,00 de dívida de curto prazo, a empresa possui R$ 1,21 no Ativo Circulante."}, {"n": 12, "front": "O que significa liquidez corrente de 0,83?", "back": "Para cada R$ 1,00 de dívida de curto prazo, a empresa possui apenas R$ 0,83 no Ativo Circulante."}, {"n": 13, "front": "Capital Circulante Líquido nulo gera qual liquidez corrente?", "back": "Gera liquidez corrente igual a 1, pois Ativo Circulante = Passivo Circulante."}, {"n": 14, "front": "Fórmula do Capital Circulante Líquido", "back": "CCL = Ativo Circulante − Passivo Circulante."}, {"n": 15, "front": "CCL positivo indica o quê?", "back": "Indica que o Ativo Circulante supera o Passivo Circulante."}, {"n": 16, "front": "CCL negativo indica o quê?", "back": "Indica que o Passivo Circulante supera o Ativo Circulante."}, {"n": 17, "front": "O que mede a liquidez seca?", "back": "Mede a capacidade de pagamento de curto prazo sem depender dos estoques."}, {"n": 18, "front": "Fórmula da liquidez seca", "back": "Liquidez Seca = (Ativo Circulante − Estoques) ÷ Passivo Circulante."}, {"n": 19, "front": "Fórmula conservadora da liquidez seca", "back": "Liquidez Seca = (Ativo Circulante − Estoques − Despesas Antecipadas) ÷ Passivo Circulante."}, {"n": 20, "front": "Por que a liquidez seca exclui estoques?", "back": "Porque os estoques podem demorar a se transformar em dinheiro e possuem maior incerteza de realização."}, {"n": 21, "front": "Por que despesas antecipadas podem ser excluídas na liquidez seca?", "back": "Porque representam benefícios futuros, mas não geram entrada direta de dinheiro para pagamento de dívidas."}, {"n": 22, "front": "Liquidez seca é mais conservadora que a corrente?", "back": "Sim. Ela retira itens menos líquidos do Ativo Circulante."}, {"n": 23, "front": "Liquidez seca considera estoques?", "back": "Não. Estoques são excluídos do cálculo."}, {"n": 24, "front": "Liquidez seca mede uso dos estoques para pagar dívidas?", "back": "Não. Justamente exclui os estoques do numerador."}, {"n": 25, "front": "Liquidez seca maior pode ocorrer por quê?", "back": "Por aumento dos ativos circulantes líquidos ou redução dos estoques/passivo circulante."}, {"n": 26, "front": "O que mede a liquidez imediata?", "back": "Mede a capacidade de pagamento imediato das obrigações de curto prazo."}, {"n": 27, "front": "Fórmula da liquidez imediata", "back": "Liquidez Imediata = Disponibilidades ÷ Passivo Circulante."}, {"n": 28, "front": "O que entra em disponibilidades?", "back": "Caixa, bancos e aplicações financeiras de resgate imediato."}, {"n": 29, "front": "Liquidez imediata considera contas a receber?", "back": "Não. Considera apenas disponibilidades imediatas."}, {"n": 30, "front": "Liquidez imediata considera estoques?", "back": "Não. Considera apenas caixa e equivalentes de caixa."}, {"n": 31, "front": "O que significa liquidez imediata de 0,2?", "back": "Para cada R$ 1,00 de dívida de curto prazo, há R$ 0,20 disponíveis imediatamente."}, {"n": 32, "front": "Liquidez imediata normalmente é menor que a corrente?", "back": "Sim, pois usa apenas disponibilidades no numerador."}, {"n": 33, "front": "O que mede a liquidez geral?", "back": "Mede a capacidade de pagamento considerando curto e longo prazo."}, {"n": 34, "front": "Fórmula da liquidez geral", "back": "Liquidez Geral = (Ativo Circulante + Realizável a Longo Prazo) ÷ (Passivo Circulante + Passivo Não Circulante)."}, {"n": 35, "front": "Liquidez geral é indicador só de curto prazo?", "back": "Não. Ela considera obrigações de curto e longo prazo."}, {"n": 36, "front": "Liquidez geral superior a 1 indica o quê?", "back": "Indica que os ativos realizáveis de curto e longo prazo superam as dívidas de curto e longo prazo."}, {"n": 37, "front": "Liquidez geral inferior a 1 indica o quê?", "back": "Indica insuficiência dos ativos realizáveis para cobrir obrigações de curto e longo prazo."}, {"n": 38, "front": "Liquidez geral é mais ampla que a corrente?", "back": "Sim. A corrente analisa curto prazo; a geral analisa curto e longo prazo."}, {"n": 39, "front": "Qual índice analisa somente o curto prazo com estoques?", "back": "Liquidez corrente."}, {"n": 40, "front": "Qual índice analisa curto prazo sem estoques?", "back": "Liquidez seca."}, {"n": 41, "front": "Qual índice analisa pagamento imediato?", "back": "Liquidez imediata."}, {"n": 42, "front": "Qual índice analisa curto e longo prazo?", "back": "Liquidez geral."}, {"n": 43, "front": "Índices de liquidez medem rentabilidade?", "back": "Não. Eles medem capacidade de pagamento."}, {"n": 44, "front": "Índices de liquidez medem endividamento?", "back": "Não. Endividamento é analisado por indicadores próprios de estrutura de capital."}, {"n": 45, "front": "Índices de liquidez medem lucratividade?", "back": "Não. Lucratividade é analisada por margens e indicadores de resultado."}, {"n": 46, "front": "A liquidez alta sempre é boa?", "back": "Não. Liquidez excessiva pode indicar ineficiência na aplicação dos recursos."}, {"n": 47, "front": "Liquidez corrente muito alta pode indicar o quê?", "back": "Pode indicar excesso de recursos parados ou ineficiência operacional."}, {"n": 48, "front": "Uma empresa com muito caixa pode ser ineficiente?", "back": "Sim, se mantiver recursos ociosos sem aplicação produtiva."}, {"n": 49, "front": "Liquidez não garante rentabilidade por quê?", "back": "Porque a empresa pode pagar dívidas, mas gerar pouco lucro."}, {"n": 50, "front": "Balanço Patrimonial é usado em quais índices de liquidez?", "back": "Em todos: corrente, seca, imediata e geral."}, {"n": 51, "front": "DRE é a principal base dos índices de liquidez?", "back": "Não. A principal base é o Balanço Patrimonial."}, {"n": 52, "front": "Ativo Circulante representa o quê?", "back": "Bens e direitos realizáveis no curto prazo."}, {"n": 53, "front": "Passivo Circulante representa o quê?", "back": "Obrigações exigíveis no curto prazo."}, {"n": 54, "front": "Ativo Não Circulante pode entrar na liquidez geral?", "back": "Sim, apenas a parcela realizável a longo prazo, não o imobilizado."}, {"n": 55, "front": "Imobilizado entra na liquidez geral?", "back": "Não. Imobilizado é aplicação permanente e não compõe o realizável usado na liquidez geral."}, {"n": 56, "front": "Patrimônio Líquido entra no denominador da liquidez geral?", "back": "Não. O denominador considera passivos exigíveis, não patrimônio líquido."}, {"n": 57, "front": "Passivo Não Circulante entra na liquidez geral?", "back": "Sim. Ele representa obrigações de longo prazo."}, {"n": 58, "front": "Estoques entram na liquidez corrente?", "back": "Sim. Estoques fazem parte do Ativo Circulante."}, {"n": 59, "front": "Estoques entram na liquidez seca?", "back": "Não. Eles são excluídos."}, {"n": 60, "front": "Despesas antecipadas entram na liquidez corrente?", "back": "Sim, se estiverem no Ativo Circulante."}, {"n": 61, "front": "Despesas antecipadas entram na liquidez seca conservadora?", "back": "Não. São excluídas por não representarem dinheiro para pagamento."}, {"n": 62, "front": "Contas a receber entram na liquidez seca?", "back": "Sim, em regra, pois permanecem no Ativo Circulante após a exclusão dos estoques."}, {"n": 63, "front": "Caixa entra em todos os índices de liquidez?", "back": "Entra na corrente, seca, imediata e geral, conforme sua classificação no Ativo Circulante."}, {"n": 64, "front": "Aplicação financeira de resgate imediato entra em liquidez imediata?", "back": "Sim, quando for equivalente de caixa ou disponibilidade imediata."}, {"n": 65, "front": "Compra de veículo financiado pode afetar liquidez corrente?", "back": "Sim, se houver entrada paga com caixa e obrigação de curto prazo, pode reduzir a liquidez corrente."}, {"n": 66, "front": "Empréstimo de longo prazo que aumenta o caixa afeta liquidez corrente?", "back": "Pode melhorar a liquidez corrente, pois aumenta o Ativo Circulante sem aumentar o Passivo Circulante."}, {"n": 67, "front": "Transferir dívida do curto para longo prazo afeta liquidez corrente?", "back": "Sim. Reduz o Passivo Circulante e tende a melhorar a liquidez corrente."}, {"n": 68, "front": "Transferir dívida do curto para longo prazo afeta liquidez geral?", "back": "Em regra, não, pois a obrigação continua no total de dívidas de curto e longo prazo."}, {"n": 69, "front": "Pagar empréstimo de longo prazo com caixa afeta liquidez corrente?", "back": "Sim. Reduz o Ativo Circulante e pode diminuir a liquidez corrente."}, {"n": 70, "front": "Declarar dividendos afeta liquidez?", "back": "Pode piorar, pois cria obrigação a pagar e reduz a folga financeira."}, {"n": 71, "front": "Liquidez corrente considera vencimentos específicos?", "back": "Não. Ela compara grupos patrimoniais, mas não mostra a sincronia dos vencimentos."}, {"n": 72, "front": "Por que a liquidez corrente pode enganar?", "back": "Porque pode haver ativos circulantes que vencem depois das dívidas circulantes."}, {"n": 73, "front": "Qual índice é mais rigoroso: corrente ou seca?", "back": "Liquidez seca, porque exclui os estoques."}, {"n": 74, "front": "Qual índice é mais rigoroso: seca ou imediata?", "back": "Liquidez imediata, porque considera apenas disponibilidades."}, {"n": 75, "front": "Ordem do mais amplo ao mais restritivo", "back": "Liquidez geral, liquidez corrente, liquidez seca e liquidez imediata."}, {"n": 76, "front": "Ordem do curto prazo mais flexível ao mais conservador", "back": "Liquidez corrente, liquidez seca e liquidez imediata."}, {"n": 77, "front": "Liquidez seca igual à corrente pode ocorrer quando?", "back": "Quando a empresa não possui estoques nem despesas antecipadas relevantes."}, {"n": 78, "front": "Liquidez imediata igual à corrente pode ocorrer quando?", "back": "Quando todo o Ativo Circulante for composto por disponibilidades."}, {"n": 79, "front": "Liquidez corrente de 1,5 significa passivo maior que ativo?", "back": "Não. Significa que o Ativo Circulante é 1,5 vez o Passivo Circulante."}, {"n": 80, "front": "Se o Passivo Circulante é maior que o Ativo Circulante, a LC fica como?", "back": "Fica menor que 1."}, {"n": 81, "front": "Se o Ativo Circulante é maior que o Passivo Circulante, a LC fica como?", "back": "Fica maior que 1."}, {"n": 82, "front": "Se AC = 100 e PC = 100, qual a liquidez corrente?", "back": "Liquidez corrente = 1,00."}, {"n": 83, "front": "Se Disponível = 15.000 e LI = 0,2, qual o Passivo Circulante?", "back": "Passivo Circulante = 15.000 ÷ 0,2 = 75.000."}, {"n": 84, "front": "Se AC = 100.000, Estoques = 40.000 e PC = 100.000, qual a liquidez seca?", "back": "Liquidez seca = (100.000 − 40.000) ÷ 100.000 = 0,60."}, {"n": 85, "front": "Se AC = 100.000 e PC = 100.000, qual a liquidez corrente?", "back": "Liquidez corrente = 100.000 ÷ 100.000 = 1,00."}, {"n": 86, "front": "Se Disponibilidades = 5.000 e PC = 100.000, qual a liquidez imediata?", "back": "Liquidez imediata = 5.000 ÷ 100.000 = 0,05."}, {"n": 87, "front": "Se CCL é positivo, a LC é maior que 1?", "back": "Sim, porque o Ativo Circulante é maior que o Passivo Circulante."}, {"n": 88, "front": "Se CCL é negativo, a LC é menor que 1?", "back": "Sim, porque o Ativo Circulante é menor que o Passivo Circulante."}, {"n": 89, "front": "Se CCL é zero, a LC é igual a 1?", "back": "Sim, porque Ativo Circulante e Passivo Circulante são iguais."}, {"n": 90, "front": "Liquidez alta pode reduzir rentabilidade?", "back": "Pode, quando indica recursos excessivos parados no caixa ou em ativos de baixa remuneração."}, {"n": 91, "front": "O que a banca costuma cobrar em liquidez seca?", "back": "A exclusão de estoques e, em visão conservadora, também das despesas antecipadas."}, {"n": 92, "front": "O que a banca costuma cobrar em liquidez imediata?", "back": "A identificação das disponibilidades: caixa, bancos e aplicações de resgate imediato."}, {"n": 93, "front": "O que a banca costuma cobrar em liquidez geral?", "back": "A inclusão do realizável a longo prazo e das dívidas de longo prazo."}, {"n": 94, "front": "O que a banca costuma cobrar em liquidez corrente?", "back": "A relação entre Ativo Circulante e Passivo Circulante."}, {"n": 95, "front": "Erro comum sobre liquidez geral", "back": "Achar que ela mede apenas curto prazo. Na verdade, envolve curto e longo prazo."}, {"n": 96, "front": "Erro comum sobre liquidez seca", "back": "Achar que ela usa estoques. Na verdade, ela exclui estoques."}, {"n": 97, "front": "Erro comum sobre liquidez imediata", "back": "Achar que ela usa todo o Ativo Circulante. Ela usa apenas disponibilidades."}, {"n": 98, "front": "Erro comum sobre liquidez corrente", "back": "Achar que ela garante pagamento perfeito. Ela não mostra vencimentos detalhados."}, {"n": 99, "front": "Liquidez e solvência são a mesma coisa?", "back": "Não exatamente. Liquidez foca capacidade de pagamento; solvência é uma análise mais ampla da capacidade de honrar obrigações."}, {"n": 100, "front": "Empresa com LC menor que 1 está sempre quebrada?", "back": "Não necessariamente, mas há sinal de insuficiência de recursos circulantes frente às dívidas de curto prazo."}];
+let atual = Number(localStorage.getItem("pm_teoricos_indices_atual") || 0);
+let aluno = localStorage.getItem("pm_teoricos_indices_aluno") || "";
+
+document.getElementById("nomeAluno").value = aluno;
+
+function pegarNome(){
+  const n = (document.getElementById("nomeAluno").value || aluno || "").trim();
+  if(n){
+    aluno = n;
+    localStorage.setItem("pm_teoricos_indices_aluno", aluno);
+  }
+  return aluno;
+}
+
+function enviarInicio(){
+  const n = pegarNome();
+  if(!n){ alert("Digite seu nome primeiro."); return; }
+  const msg = encodeURIComponent("Professor Moreira, eu, " + n + ", iniciei os 100 flashcards teóricos de Índices de Liquidez.");
+  window.open("https://wa.me/5561985323574?text=" + msg, "_blank");
+}
+
+function comecar(){
+  pegarNome();
+  document.getElementById("inicio").classList.add("hidden");
+  document.getElementById("estudo").classList.remove("hidden");
+  mostrar();
+}
+
+function mostrar(){
+  if(atual < 0) atual = 0;
+  if(atual >= cards.length) atual = cards.length - 1;
+  localStorage.setItem("pm_teoricos_indices_atual", atual);
+  const c = cards[atual];
+  document.getElementById("card").classList.remove("virado");
+  document.getElementById("seloFrente").textContent = "Cartão " + c.n + " de " + cards.length;
+  document.getElementById("seloVerso").textContent = "Resposta • Cartão " + c.n;
+  document.getElementById("frente").textContent = c.front;
+  document.getElementById("verso").textContent = c.back;
+  document.getElementById("progresso").textContent = "Cartão " + (atual + 1) + " / " + cards.length;
+  document.getElementById("preenchimento").style.width = (((atual + 1) / cards.length) * 100) + "%";
+}
+
+function virar(){
+  document.getElementById("card").classList.toggle("virado");
+}
+
+function avancar(){
+  if(atual < cards.length - 1){ atual++; mostrar(); }
+  else { alert("Você chegou ao final dos 100 flashcards."); }
+}
+
+function voltar(){
+  if(atual > 0){ atual--; mostrar(); }
+}
+
+function reiniciar(){
+  if(confirm("Deseja reiniciar os flashcards?")){
+    atual = 0;
+    localStorage.setItem("pm_teoricos_indices_atual", 0);
+    mostrar();
+  }
+}
+
+function enviarConclusao(){
+  const n = pegarNome() || "Aluno";
+  const msg = encodeURIComponent("Professor Moreira, eu, " + n + ", concluí os 100 flashcards teóricos de Índices de Liquidez.");
+  window.open("https://wa.me/5561985323574?text=" + msg, "_blank");
+}
+</script>
+</body>
+</html>
